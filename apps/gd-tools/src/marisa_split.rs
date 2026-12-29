@@ -94,11 +94,18 @@ fn find_file_recursive<P: AsRef<Path>>(possible_dirs: &mut Vec<PathBuf>, file_na
 
 fn get_resource_dir() -> PathBuf {
     let exe_path = env::current_exe().expect("Failed to get executable path");
+    let exe_path = exe_path
+        .canonicalize()
+        .expect("Failed to canonicalize executable path");
     let exe_dir = exe_path.parent().unwrap();
 
     #[cfg(target_os = "macos")]
     // TODO: proper path for macOS app bundle
-    let resource_dir = exe_dir.parent().unwrap().join("Resources");
+    let resource_dir = exe_dir
+        .parent()
+        .unwrap()
+        .join("Resources")
+        .join("resources");
 
     #[cfg(windows)]
     let resource_dir = exe_dir.join("resources");

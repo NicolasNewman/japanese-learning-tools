@@ -30,6 +30,16 @@
                 "cwd": "{workspaceRoot}"
             }
         },
+        "build:macos": {
+            "executor": "nx:run-commands",
+            "outputs": [
+                "{projectRoot}/build"
+            ],
+            "options": {
+                "command": "cd {projectRoot} && pnpm tauri build -b dmg",
+                "cwd": "{workspaceRoot}"
+            }
+        },
         "dev": {
             "executor": "nx:run-commands",
             "options": {

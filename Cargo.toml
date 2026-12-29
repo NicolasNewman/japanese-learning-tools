@@ -5,6 +5,7 @@ members = [
 	'apps/gd-tools',
 	'apps/subs2clipboard-native-messenger',
 	'apps/jp-learning-tools/src-tauri',
+	'apps/jp-learning-tools-v2/src-tauri',
 	'packages/rdrirs',
 ]
 exclude = ['packages/tauri-plugin-libmpv']

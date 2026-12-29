@@ -56,7 +56,7 @@
         "release": true
       }
     },
-    "build:macos": {
+    "build:macos-intel": {
       "executor": "nx:run-commands",
       "options": {
         "commands": [
@@ -66,13 +66,34 @@
         "parallel": false
       }
     },
-    "_build:macos": {
+    "_build:macos-intel": {
       "executor": "@monodon/rust:build",
       "outputs": [
         "{options.target-dir}"
       ],
       "options": {
         "target": "x86_64-apple-darwin",
+        "target-dir": "dist/target/subs2clipboard-native-messenger",
+        "release": true
+      }
+    },
+    "build:macos": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run subs2clipboard-native-messenger:_build:macos",
+          "nx run subs2clipboard-native-messenger:rename-binary aarch64-apple-darwin"
+        ]
+      },
+      "parallel": false
+    },
+    "_build:macos": {
+      "executor": "@monodon/rust:build",
+      "outputs": [
+        "{options.target-dir}"
+      ],
+      "options": {
+        "target": "aarch64-apple-darwin",
         "target-dir": "dist/target/subs2clipboard-native-messenger",
         "release": true
       }

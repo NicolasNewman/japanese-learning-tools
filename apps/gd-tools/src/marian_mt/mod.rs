@@ -1,5 +1,5 @@
 use anyhow::Error as E;
-use clap::{Parser};
+use clap::Parser;
 
 use candle_core::{DType, Tensor};
 use candle_examples::token_output_stream::TokenOutputStream;
@@ -19,9 +19,12 @@ pub struct Args {
     pub text: String,
 }
 
-const MODEL: &'static [u8] = include_bytes!("../../../../packages/opus-mt-ja-en/dist/model.safetensors");
-const TOKENIZER: &'static [u8] = include_bytes!("../../../../packages/opus-mt-ja-en/dist/tokenizer-marian-base-ja.json");
-const TOKENIZER_DEC: &'static [u8] = include_bytes!("../../../../packages/opus-mt-ja-en/dist/tokenizer-marian-base-en.json");
+const MODEL: &'static [u8] =
+    include_bytes!("../../../../packages/opus-mt-ja-en/dist/model.safetensors");
+const TOKENIZER: &'static [u8] =
+    include_bytes!("../../../../packages/opus-mt-ja-en/dist/tokenizer-marian-base-ja.json");
+const TOKENIZER_DEC: &'static [u8] =
+    include_bytes!("../../../../packages/opus-mt-ja-en/dist/tokenizer-marian-base-en.json");
 
 pub fn run_model(args: Args) -> anyhow::Result<String> {
     let config = marian::Config {
@@ -45,7 +48,7 @@ pub fn run_model(args: Args) -> anyhow::Result<String> {
         use_cache: true,
         vocab_size: 60716,
     };
-    
+
     let tokenizer = Tokenizer::from_bytes(TOKENIZER).map_err(E::msg)?;
 
     let tokenizer_dec = Tokenizer::from_bytes(TOKENIZER_DEC).map_err(E::msg)?;

@@ -1,0 +1,28 @@
+/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/libjp_learning_tools_lib.rlib
+PUT FILE HERE
+
+[2026-12-06][04:48:48][tauri_plugin_libmpv::desktop][INFO] libmpv-wrapper not initialized. Trying to load libmpv-wrapper now...
+[2026-12-06][04:48:48][tauri_plugin_libmpv::desktop][INFO] Attempting to load libmpv-wrapper from: /Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/libmpv-wrapper.dylib
+[2026-12-06][04:48:48][tauri_plugin_libmpv::desktop][INFO] Successfully loaded libmpv-wrapper.
+[libmpv-wrapper] Error: Failed to create mpv builder: libmpv error: libmpv library load failed: Libloading(
+    DlOpen { 
+        desc: "dlopen(libmpv.dylib, 0x0005): 
+        tried: 
+        \'libmpv.dylib\' (no such file), 
+        \'/System/Volumes/Preboot/Cryptexes/OSlibmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/libmpv.dylib\' (no such file),
+        \'/usr/lib/libmpv.dylib\' (no such file, not in dyld cache), 
+        \'libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/build/aws-lc-sys-f782b7317e2cb61b/out/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/build/clipper2c-sys-5c74c256e2555c45/out/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/build/objc2-exception-helper-4fc381dd045743cd/out/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/build/onig_sys-97ac75cae5276ec8/out/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/build/ring-8889b6fa3f49ecbe/out/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/Documents/repos/japanese-learning-tools/dist/target/debug/deps/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/lib/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/.rustup/toolchains/stable-aarch64-apple-darwin/lib/libmpv.dylib\' (no such file), 
+        \'/Users/nicolas/lib/libmpv.dylib\' (no such file), \'/usr/local/lib/libmpv.dylib\' (no such file), 
+        \'/usr/lib/libmpv.dylib\' (no such file, not in dyld cache)" 
+    })
+[2026-12-06][04:48:48][tauri_plugin_libmpv::desktop][TRACE] No running mpv instance found for window 'main' to destroy.
