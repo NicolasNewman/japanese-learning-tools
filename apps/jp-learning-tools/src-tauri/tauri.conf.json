@@ -1,34 +1,25 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "jp-learning-tools",
-  "version": "0.25.0",
-  "identifier": "com.nicolasnewman.jp-learning-tools",
+  "version": "0.1.0",
+  "identifier": "com.nicolas.jp-learning-tools",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
     "beforeBuildCommand": "pnpm build",
-    "frontendDist": "../build"
+    "frontendDist": "../dist"
   },
   "app": {
-    "withGlobalTauri": true,
     "windows": [
       {
         "title": "jp-learning-tools",
-        "decorations": false,
         "width": 1000,
         "height": 800,
         "devtools": true
       }
     ],
     "security": {
-      "csp": null,
-      "capabilities": [
-        "default",
-        "region-selector",
-        "linux",
-        "macos",
-        "windows"
-      ]
+      "csp": null
     }
   },
   "bundle": {
@@ -44,16 +35,7 @@
     "resources": {
       "../../gd-tools/resources/**/*": "resources/",
       "../../subs2clipboard-native-messenger/manifest/**/*": "resources/manifest",
-      "../../../dist/target/mecab-ipadic-neologd/**/*": "resources/mecab-ipadic-neologd",
-      "ocr/**/*": "resources/ocr",
-      "lib/**/*": "",
-      "../../../packages/mpv-scripts/mpvacious/mpvacious/": "resources/mpv/scripts/mpvacious/",
-      "../../../packages/mpv-scripts/ModernZ/modernz.lua": "resources/mpv/scripts/ModernZ/modernz.lua",
-      "../../../packages/mpv-scripts/ModernZ/modernz.conf": "resources/mpv/script-opts/modernz.conf",
-      "../../../packages/mpv-scripts/script-opts/subs2srs.conf": "resources/mpv/script-opts/subs2srs.conf",
-      "../../../packages/mpv-scripts/mpv.conf": "resources/mpv/mpv.conf",
-      "../../../packages/mpv-scripts/input.conf": "resources/mpv/input.conf",
-      "../../../packages/mpv-scripts/ModernZ/modernz-icons.ttf": "resources/mpv/fonts/modernz-icons.ttf"
+      "../../../dist/target/mecab-ipadic-neologd/**/*": "resources/mecab-ipadic-neologd"
     },
     "externalBin": [
       "../../../dist/target/gd-tools/gd-tools",
@@ -74,12 +56,8 @@
       },
       "nsis": null,
       "wix": {
-        "fragmentPaths": [
-          "./windows/fragments/registry.wxs"
-        ],
-        "componentRefs": [
-          "JPLearningToolsRegistryEntries"
-        ]
+        "fragmentPaths": ["./windows/fragments/registry.wxs"],
+        "componentRefs": ["JPLearningToolsRegistryEntries"]
       }
     }
   }

@@ -1,15 +1,13 @@
-import AnkiConnectClient from "$lib/ankiApi";
-import { Importer } from "../";
+import AnkiConnectClient from "../../anki";
 import type {
   AnkiMetadata,
-  AnkiKanjiBankData,
   KanjiBankData,
   Level,
 } from "@nicolasnewman/kanji-bank-types";
-import { YankiConnect } from "yanki-connect";
 import type { AnkiSettingsStore } from "./store";
+import type { Importer } from "..";
 
-export default class AnkiImporter extends Importer<AnkiMetadata> {
+export default class AnkiImporter implements Importer<AnkiMetadata> {
   private models: NonNullable<AnkiSettingsStore["syncedModels"]>;
   private deckNames: string[];
   version = 1;
@@ -18,7 +16,6 @@ export default class AnkiImporter extends Importer<AnkiMetadata> {
     models: NonNullable<AnkiSettingsStore["syncedModels"]>,
     deckNames: string[],
   ) {
-    super();
     this.models = models;
     this.deckNames = deckNames;
   }
@@ -26,28 +23,30 @@ export default class AnkiImporter extends Importer<AnkiMetadata> {
   async load(): Promise<KanjiBankData<AnkiMetadata>> {
     const cards = await AnkiConnectClient.getCards(this.models, this.deckNames);
 
-    return Object.entries(cards).reduce((prev, [def, data]) => {
-      return {
-        ...prev,
-        [def]: {
+    return Object.fromEntries(
+      Object.entries(cards).map(([kanji, data]) => [
+        kanji,
+        {
           ...data,
           level: this.serviceLevelToStage(data.metadata.stats),
         },
-      };
-    }, {} as KanjiBankData<AnkiMetadata>);
+      ]),
+    );
   }
 
-  serviceLevelToStage(level: AnkiMetadata["stats"]): Level {
-    if (level.reps === 0) {
+  serviceLevelToStage(stats: AnkiMetadata["stats"]): Level {
+    if (stats.reps === 0) {
       return "Apprentice";
-    } else if (level.interval < 21) {
-      return "Guru";
-    } else if (level.interval < 111) {
-      return "Master";
-    } else if (level.interval < 365) {
-      return "Enlightened";
-    } else {
-      return "Burned";
     }
+    if (stats.interval < 21) {
+      return "Guru";
+    }
+    if (stats.interval < 111) {
+      return "Master";
+    }
+    if (stats.interval < 365) {
+      return "Enlightened";
+    }
+    return "Burned";
   }
 }

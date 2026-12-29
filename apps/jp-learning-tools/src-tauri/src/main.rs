@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    jp_learning_tools_lib::run()
+    jp_learning_tools_v2_lib::run()
 }

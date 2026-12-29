@@ -1,44 +1,25 @@
-import type { Component } from "svelte";
-import WaniKaniSettings from "./wanikani/settings.svelte";
-import AnkiSettings from "./anki/settings.svelte";
 import type {
   AnkiMetadata,
   KanjiBankData,
-  KanjiSource,
   Level,
   WaniKaniMetadata,
 } from "@nicolasnewman/kanji-bank-types";
 import type { AnkiSettingsStore } from "./anki/store";
 
 export type SaveState = "IDLE" | "SAVING" | "SAVED";
+export type SourceMetadata = WaniKaniMetadata | AnkiMetadata;
 
-const WaniKaniImporter = import("./wanikani/index");
-const AnkiImporter = import("./anki/index");
-
-abstract class Importer<T> {
-  // TODO: full implementation of version
-  abstract version: number;
-  abstract load(): Promise<KanjiBankData<T>>;
-  abstract serviceLevelToStage(level: number | AnkiMetadata["stats"]): Level;
+export interface Importer<T> {
+  version: number;
+  load(): Promise<KanjiBankData<T>>;
+  serviceLevelToStage(level: number | AnkiMetadata["stats"]): Level;
 }
 
-const importerSettingsPage: Record<KanjiSource, Component> = {
-  wanikani: WaniKaniSettings,
-  anki: AnkiSettings,
-};
-
-const kanjiImporter: Record<
-  KanjiSource,
-  (...params: any) => Promise<Importer<SourceMetadata>>
-> = {
+export const kanjiImporter = {
   wanikani: async (apiKey: string) =>
-    new (await WaniKaniImporter).default(apiKey),
+    new (await import("./wanikani")).default(apiKey),
   anki: async (
     models: NonNullable<AnkiSettingsStore["syncedModels"]>,
     deckNames: string[],
-  ) => new (await AnkiImporter).default(models, deckNames),
+  ) => new (await import("./anki")).default(models, deckNames),
 };
-
-export { Importer };
-export type SourceMetadata = WaniKaniMetadata | AnkiMetadata;
-export { kanjiImporter, importerSettingsPage };

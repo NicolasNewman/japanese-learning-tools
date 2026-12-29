@@ -2,23 +2,13 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for the main window",
-  "windows": ["main", "mpv-player"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
     "opener:default",
-    "os:default",
-    "core:webview:allow-create-webview-window",
     "store:default",
-    "fs:default",
-    "core:window:allow-start-dragging",
-    "core:window:allow-close",
-    "core:window:allow-maximize",
-    "core:window:allow-minimize",
-    "core:window:allow-set-fullscreen",
-    "core:event:allow-listen",
-    "core:event:allow-emit",
-    "cors-fetch:default",
-    "shell:allow-open",
     {
       "identifier": "http:default",
       "allow": [
@@ -28,27 +18,12 @@
       ]
     },
     {
-      "identifier": "fs:scope",
+      "identifier": "cors-fetch:default",
       "allow": [
         {
-          "path": "$RESOURCE/resources/manifest/*"
+          "url": "http://127.0.0.1:*"
         }
       ]
-    },
-    {
-      "identifier": "opener:allow-open-path",
-      "allow": [
-        {
-          "path": "$RESOURCE/"
-        },
-        {
-          "path": "$APPDATA/"
-        }
-      ]
-    },
-    "http:default",
-    "libmpv:default",
-    "log:default",
-    "dialog:default"
+    }
   ]
 }

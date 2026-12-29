@@ -17,3 +17,5 @@ target/*
 .env
 .act-artifacts
 __pycache__/
+
+apps/jp-learning-tools-legacy/*
