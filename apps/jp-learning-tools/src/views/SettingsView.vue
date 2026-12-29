@@ -21,6 +21,11 @@ const tabs: TabsItem[] = [
     label: 'WaniKani',
     icon: 'i-lucide-book',
     value: '/settings/wanikani'
+  },
+  {
+    label: 'MPV',
+    icon: 'i-lucide-video',
+    value: '/settings/mpv'
   }
 ]
 

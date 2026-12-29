@@ -13,6 +13,7 @@ import MpvView from './views/MpvView.vue'
 import SettingsGeneralView from './views/settings/SettingsGeneralView.vue'
 import SettingsAnkiView from './views/settings/SettingsAnkiView.vue'
 import SettingsWaniKaniView from './views/settings/SettingsWaniKaniView.vue'
+import SettingsMpvView from './views/settings/SettingsMpvView.vue'
 
 const pinia = createPinia()
 const app = createApp(App)
@@ -44,6 +45,10 @@ const router = createRouter({
         {
           path: 'wanikani',
           component: SettingsWaniKaniView
+        },
+        {
+          path: 'mpv',
+          component: SettingsMpvView
         }
       ]
     },

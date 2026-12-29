@@ -24,6 +24,8 @@
           "url": "http://127.0.0.1:*"
         }
       ]
-    }
+    },
+    "libmpv:default",
+    "dialog:allow-open"
   ]
 }

@@ -33,6 +33,13 @@
       "icons/icon.ico"
     ],
     "resources": {
+      "lib/**/*": "",
+      "../../../packages/mpv-scripts/mpvacious/mpvacious/": "resources/mpv-player/scripts/mpvacious/",
+      "../../../packages/mpv-scripts/ModernZ/modernz.lua": "resources/mpv-player/scripts/modernz.lua",
+      "../../../packages/mpv-scripts/ModernZ/modernz.conf": "resources/mpv-player/script-opts/modernz.conf",
+      "../../../packages/mpv-scripts/ModernZ/modernz-icons.ttf": "resources/mpv-player/fonts/modernz-icons.ttf",
+      "../../../packages/mpv-scripts/script-opts/subs2srs.conf": "resources/mpv-player/script-opts/subs2srs.conf",
+      "../../../packages/mpv-scripts/input.conf": "resources/mpv-player/input.conf",
       "../../gd-tools/resources/**/*": "resources/",
       "../../subs2clipboard-native-messenger/manifest/**/*": "resources/manifest",
       "../../../dist/target/mecab-ipadic-neologd/**/*": "resources/mecab-ipadic-neologd"

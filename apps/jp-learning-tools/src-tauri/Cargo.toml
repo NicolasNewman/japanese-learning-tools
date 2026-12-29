@@ -25,6 +25,9 @@ serde_json = "1"
 tauri-plugin-store = "2"
 tauri-plugin-http = "2"
 tauri-plugin-cors-fetch = "5.0.0"
+tauri-plugin-dialog = "~2.4.0"
+# the fork also searches the resource dir for libmpv-wrapper
+tauri-plugin-libmpv = { path = "../../../packages/tauri-plugin-libmpv" }
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
