@@ -40,23 +40,26 @@ tasks:
     options:
       mergeDeps: replace
       mergeArgs: replace
+  # Compile from the workspace root: a `../..` target dir pushes the linker output
+  # past the 260 character path limit on Windows.
   compile.linux:
-    command: cargo build --release --target x86_64-unknown-linux-gnu --target-dir ../../dist/target/subs2clipboard-native-messenger
+    command: cargo build -p subs2clipboard-native-messenger --release --target x86_64-unknown-linux-gnu --target-dir dist/target/subs2clipboard-native-messenger
     options:
       cache: false
+      runFromWorkspaceRoot: true
   compile.windows:
     extends: compile.linux
-    command: cargo build --release --target x86_64-pc-windows-msvc --target-dir ../../dist/target/subs2clipboard-native-messenger
+    command: cargo build -p subs2clipboard-native-messenger --release --target x86_64-pc-windows-msvc --target-dir dist/target/subs2clipboard-native-messenger
     options:
       mergeArgs: replace
   compile.macos:
     extends: compile.linux
-    command: cargo build --release --target aarch64-apple-darwin --target-dir ../../dist/target/subs2clipboard-native-messenger
+    command: cargo build -p subs2clipboard-native-messenger --release --target aarch64-apple-darwin --target-dir dist/target/subs2clipboard-native-messenger
     options:
       mergeArgs: replace
   compile.macos-intel:
     extends: compile.linux
-    command: cargo build --release --target x86_64-apple-darwin --target-dir ../../dist/target/subs2clipboard-native-messenger
+    command: cargo build -p subs2clipboard-native-messenger --release --target x86_64-apple-darwin --target-dir dist/target/subs2clipboard-native-messenger
     options:
       mergeArgs: replace
   lint:
