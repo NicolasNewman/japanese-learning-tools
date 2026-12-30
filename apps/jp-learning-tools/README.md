@@ -32,7 +32,11 @@ platform SDKs, the dictionary and sidecar binaries referenced by
 written under `dist/target/release/bundle`.
 
 The MPV tab also needs:
-- libmpv on macOS/Linux (e.g. `brew install mpv`)
+- libmpv on macOS/Linux (e.g. `brew install mpv`); on macOS the app also searches `/opt/homebrew/lib`
 - an `mpv` executable for mpvacious to encode card audio and screenshots (on `PATH` on Windows)
+
+On startup the app registers the subs2clipboard native messaging host with
+Firefox by writing its manifest. On Windows the MSI also adds the registry key
+pointing Firefox to that manifest, so registration needs an installed build.
 
 mpv only reads the config and scripts bundled from `packages/mpv-scripts`, never your system mpv config.

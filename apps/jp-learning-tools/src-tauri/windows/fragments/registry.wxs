@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="TARGETDIR">
+            <Component Id="JPLearningToolsRegistryEntries" Guid="*">
+                <!-- The app writes this manifest on startup (src/native_messaging.rs) -->
+                <RegistryValue Root="HKLM"
+                    Key="Software\Mozilla\NativeMessagingHosts\subs2clipboard_native_messenger"
+                    Type="string"
+                    Value="[AppDataFolder]com.nicolas.jp-learning-tools\manifest-firefox.json"
+                    KeyPath="yes" />
+                <Environment Id="PATH"
+                    Name="PATH"
+                    Value="[INSTALLDIR]"
+                    Permanent="no"
+                    Part="last"
+                    Action="set"
+                    System="yes" />
+            </Component>
+        </DirectoryRef>
+    </Fragment>
+</Wix>

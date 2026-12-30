@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { NavigationMenuItem } from "@nuxt/ui";
-import { onMounted } from "vue";
+import { invoke } from "@tauri-apps/api/core";
+import { onMounted, ref } from "vue";
 import { useKanjiBankStore } from "./store/kanjiBankStore";
 
 const kanjiBank = useKanjiBankStore();
+const manifestError = ref("");
 
 onMounted(async () => {
+  invoke("install_firefox_manifest").catch((error) => {
+    console.error(error);
+    manifestError.value = String(error);
+  });
+
   try {
     await kanjiBank.reload();
   } catch (error) {
@@ -52,6 +59,7 @@ const pages: NavigationMenuItem[] = [
       <div class="flex h-dvh w-full overflow-hidden">
         <UContainer class="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto p-2">
           <UAlert v-if="kanjiBank.error" color="error" title="Kanji bank error" :description="kanjiBank.error" />
+          <UAlert v-if="manifestError" color="error" title="Firefox extension setup failed" :description="manifestError" />
           <RouterView />
         </UContainer>
       </div>

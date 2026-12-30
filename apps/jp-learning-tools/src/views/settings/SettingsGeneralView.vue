@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { invoke } from "@tauri-apps/api/core";
 import { useKanjiBankStore } from "../../store/kanjiBankStore";
 const kanjiBank = useKanjiBankStore();
+const openDevTools = () => invoke("open_devtools");
 </script>
 <template>
     <div class="flex flex-col gap-6 py-4">
@@ -35,7 +37,9 @@ const kanjiBank = useKanjiBankStore();
                     Wanikani: {{ kanjiBank.summary.totalVocabSource.wanikani }}
                 </div>
             </div>
-
+        </div>
+        <div>
+            <UButton label="Open DevTools" icon="i-lucide-bug" color="neutral" variant="subtle" @click="openDevTools" />
         </div>
     </div>
 </template>

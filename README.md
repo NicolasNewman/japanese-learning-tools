@@ -17,8 +17,10 @@ its pinned Python and uv. Install them from `apps/gd-sudachi` with
 ## Desktop build validation
 
 The manually dispatched **Validate Desktop Builds** workflow builds the
-dictionary, Linux DEB/RPM and Windows MSI without publishing a release. Enable
-`include_macos` to also build an Apple Silicon DMG. Build artifacts are retained
+dictionary and desktop installers without publishing a release. Use
+`include_linux` (DEB/RPM) and `include_windows` (MSI), both on by default, and
+`include_macos` (Apple Silicon DMG), off by default, to choose platforms. With
+none selected, only the dictionary is built. Build artifacts are retained
 for one day. The workflow reuses the Linux-built dictionary on every platform,
 as the release workflow does; it does not verify dictionary runtime behavior.
 Once the workflow exists on the default branch, select the branch to validate

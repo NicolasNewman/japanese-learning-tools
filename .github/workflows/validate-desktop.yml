@@ -3,6 +3,14 @@ name: Validate Desktop Builds
 on:
   workflow_dispatch:
     inputs:
+      include_linux:
+        description: Include the Linux build
+        type: boolean
+        default: true
+      include_windows:
+        description: Include the Windows build
+        type: boolean
+        default: true
       include_macos:
         description: Include the Apple Silicon macOS build
         type: boolean
@@ -44,10 +52,17 @@ jobs:
   desktop:
     name: Build desktop (${{ matrix.os }})
     needs: dictionary
+    # An entirely excluded matrix is an error, so skip the job instead
+    if: inputs.include_linux || inputs.include_windows || inputs.include_macos
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.include_macos && '["linux","windows","macos"]' || '["linux","windows"]') }}
+        os: [linux, windows, macos]
+        # Excluding 'none' matches nothing, which keeps the platform
+        exclude:
+          - os: ${{ inputs.include_linux && 'none' || 'linux' }}
+          - os: ${{ inputs.include_windows && 'none' || 'windows' }}
+          - os: ${{ inputs.include_macos && 'none' || 'macos' }}
     runs-on: ${{ matrix.os == 'linux' && 'ubuntu-24.04' || matrix.os == 'windows' && 'windows-2022' || 'macos-15' }}
     timeout-minutes: 240
     steps:
