@@ -1,0 +1,20 @@
+id: kanji-bank-types
+language: typescript
+layer: library
+tasks:
+  build:
+    command: proto exec node pnpm -- pnpm exec tsc --build --force tsconfig.lib.json
+    options:
+      cache: false
+  lint:
+    command: proto exec node pnpm -- pnpm exec eslint src --ext .ts,.tsx,.js,.jsx
+    options:
+      cache: false
+  test:
+    command: proto exec node pnpm -- pnpm exec tsc -p tests/tsconfig.json
+    deps:
+      - ~:build
+    options:
+      cache: false
+toolchains:
+  default: system

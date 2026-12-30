@@ -1,0 +1,16 @@
+fileGroups:
+  default:
+  - glob: '**/*'
+    cache: true
+  production:
+  - glob: '!.eslintrc.json'
+    cache: true
+  - glob: '!eslint.config.mjs'
+    cache: true
+  - glob: '!**/?(*.)+(spec|test).[jt]s?(x)?(.snap)'
+    cache: true
+  - glob: '!tsconfig.spec.json'
+    cache: true
+  - glob: '!src/test-setup.[jt]s'
+    cache: true
+tasks: {}

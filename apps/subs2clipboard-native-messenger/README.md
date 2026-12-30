@@ -17,6 +17,13 @@ To build the application, run:
 cargo build --release
 ```
 
+For release artifacts, install Moon with `proto install` and the Node
+dependencies with `pnpm install`. Run, for example,
+`moon run subs2clipboard-native-messenger:build.macos`. The other platform tasks
+are `build.linux`, `build.windows`, and `build.macos-intel`. Install the matching
+Rust target and platform build prerequisites first. Artifacts are written to
+`dist/target/subs2clipboard-native-messenger/`.
+
 ## Installation
 
 ### Automatic Installation

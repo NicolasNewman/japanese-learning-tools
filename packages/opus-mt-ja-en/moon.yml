@@ -1,0 +1,20 @@
+id: opus-mt-ja-en
+language: python
+layer: application
+tasks:
+  build:
+    command: proto exec python poetry -- poetry run python -m opus_mt_ja_en.convert_slow_tokenizer
+    options:
+      cache: false
+  install:
+    command: proto exec python poetry -- poetry install --no-interaction
+    env:
+      POETRY_CACHE_DIR: ../../.cache/pypoetry
+    options:
+      cache: false
+  lock:
+    command: proto exec python poetry -- poetry lock --no-update --no-interaction
+    options:
+      cache: false
+toolchains:
+  default: system

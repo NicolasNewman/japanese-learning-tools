@@ -1,4 +1,4 @@
-import { KanjiBankData } from "src/index.js";
+import type { KanjiBankData } from "../index.js";
 import type { VocabularyReading } from "@bachman-dev/wanikani-api-types";
 
 export type WaniKaniMetadata = {

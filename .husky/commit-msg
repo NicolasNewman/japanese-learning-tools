@@ -1,1 +1,5 @@
-npm run commitlint ${1}
+# Git GUI clients don't load shell profiles, so proto may be missing from PATH.
+export PROTO_HOME="${PROTO_HOME:-$HOME/.proto}"
+export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH"
+
+proto exec node pnpm moon -- pnpm run commitlint "$1"

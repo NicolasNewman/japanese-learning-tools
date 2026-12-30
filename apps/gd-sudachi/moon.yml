@@ -1,0 +1,58 @@
+id: gd-sudachi
+language: python
+layer: application
+tasks:
+  add:
+    command: proto exec python -- proto run uv -- add --python python
+    options:
+      cache: false
+  build.linux:
+    command: proto exec python -- proto run uv -- run --locked --python python python build.py --platform linux
+    options:
+      cache: false
+  build.macos:
+    command: proto exec python -- proto run uv -- run --locked --python python python build.py --platform macos
+    options:
+      cache: false
+  build.windows:
+    command: proto exec python -- proto run uv -- run --locked --python python python build.py --platform windows
+    options:
+      cache: false
+  dev:
+    command: proto exec python -- proto run uv -- run --locked --python python python gd_sudachi/run.py
+    options:
+      cache: false
+  format:
+    command: proto exec python -- proto run uv -- run --locked --python python ruff format gd_sudachi
+    options:
+      cache: false
+  install:
+    command: proto exec python -- proto run uv -- sync --locked --python python
+    options:
+      cache: false
+  lint:
+    command: proto exec python -- proto run uv -- run --locked --python python ruff check gd_sudachi
+    options:
+      cache: false
+  lock:
+    command: proto exec python -- proto run uv -- lock --python python
+    options:
+      cache: false
+  remove:
+    command: proto exec python -- proto run uv -- remove --python python
+    options:
+      cache: false
+  sync:
+    command: proto exec python -- proto run uv -- sync --locked --python python
+    options:
+      cache: false
+  test:
+    command: proto exec python -- proto run uv -- run --locked --python python pytest tests/
+    options:
+      cache: false
+  update:
+    command: proto exec python -- proto run uv -- sync --upgrade --python python
+    options:
+      cache: false
+toolchains:
+  default: system

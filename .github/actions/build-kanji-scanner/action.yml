@@ -13,29 +13,26 @@ inputs:
 runs:
   using: composite
   steps:
-      - name: Install dependencies
+      - name: Install Flutter
         shell: bash
-        run: |
-          pnpm add -g nx
-          pnpm install --frozen-lockfile
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          distribution: "temurin"
-          java-version: "17"
-      - name: Set Up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.38.2'
-          channel: 'stable'
+        working-directory: apps/kanji-scanner
+        run: proto install flutter
+      - name: Install JDK
+        shell: bash
+        working-directory: apps/kanji-scanner
+        run: proto install jdk
+      - name: Install Rust
+        shell: bash
+        working-directory: apps/kanji-scanner
+        run: proto install rust
       - name: Install Flutter Dependencies
         shell: bash
         run: |
-          nx run kanji-scanner:pub-get
+          moon run kanji-scanner:pub-get
       - name: Download system dictionary
         shell: bash
         run: |
-          nx run kanji-scanner:download-system-dictionary
+          moon run kanji-scanner:download-system-dictionary
       - name: Decode Keystore
         shell: bash
         run: |
@@ -50,15 +47,15 @@ runs:
       - name: Build APK
         shell: bash
         run: |
-          nx run kanji-scanner:build:apk
+          moon run kanji-scanner:build.apk
       - name: Build AAB
         shell: bash
         run: |
-          nx run kanji-scanner:build:aab
+          moon run kanji-scanner:build.aab
       # - name: Build IPA
       #   shell: bash
       #   run: |
-      #     nx run kanji-scanner:build:ipa
+      #     moon run kanji-scanner:build.ipa
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:

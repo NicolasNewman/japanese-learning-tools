@@ -1,0 +1,11 @@
+projects:
+- packages/*
+- apps/subs2clipboard-native-messenger
+- apps/gd-sudachi
+- apps/gd-tools
+- apps/subs2clipboard
+- apps/kanji-scanner
+- apps/jp-learning-tools
+vcs:
+  defaultBranch: main
+  provider: github

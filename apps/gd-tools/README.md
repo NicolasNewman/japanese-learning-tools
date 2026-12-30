@@ -29,9 +29,18 @@ gd-tools provides several utilities for language immersion learning with GoldenD
 
 ### Building from source
 
+Install the pinned Rust toolchain by running `proto install rust` from this
+directory. Generate the model and tokenizers first as described in
+[opus-mt-ja-en](../../packages/opus-mt-ja-en/README.md).
+
 ```bash
 cargo build --release
 ```
+
+For release artifacts, run `moon run gd-tools:build.linux`, `build.windows`,
+`build.macos`, or `build.macos-intel` (prefixed with `gd-tools:`). Install the
+matching Rust target and platform build prerequisites first. Artifacts are
+written to `dist/target/gd-tools/`.
 
 ## Usage
 

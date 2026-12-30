@@ -1,0 +1,57 @@
+id: kanji-scanner
+layer: application
+tasks:
+  pub-get:
+    command: proto exec flutter -- flutter pub get
+    options:
+      cache: false
+  download-system-dictionary:
+    command: sh rust/fetch_dictionary.sh
+    options:
+      cache: false
+  compile.apk:
+    command: proto exec flutter jdk rust -- flutter build apk --release
+    type: build
+    options:
+      cache: false
+  compile.aab:
+    command: proto exec flutter jdk rust -- flutter build appbundle --release
+    type: build
+    options:
+      cache: false
+  compile.ipa:
+    command: proto exec flutter jdk rust -- flutter build ipa --no-codesign
+    type: build
+    options:
+      cache: false
+  build.apk:
+    command: proto exec flutter -- dart run tool/package.dart apk
+    deps:
+      - ~:compile.apk
+    type: build
+    options:
+      cache: false
+  build.aab:
+    command: proto exec flutter -- dart run tool/package.dart aab
+    deps:
+      - ~:compile.aab
+    type: build
+    options:
+      cache: false
+  build.ipa:
+    command: proto exec flutter -- dart run tool/package.dart ipa
+    deps:
+      - ~:compile.ipa
+    type: build
+    options:
+      cache: false
+  test:
+    command: proto exec flutter -- dart run test test/package_build_test.dart
+    options:
+      cache: false
+  test.dictionary:
+    command: sh tests/test_download.sh
+    options:
+      cache: false
+toolchains:
+  default: system

@@ -1,0 +1,83 @@
+id: subs2clipboard-native-messenger
+language: rust
+layer: application
+tasks:
+  build:
+    command: node -e "console.log('Native messenger builds complete')"
+    deps:
+      - ~:build.linux
+      - ~:build.windows
+    options:
+      cache: false
+  build.linux:
+    command: node node_modules/tsx/dist/cli.mjs scripts/rename-binary.ts dist/target/subs2clipboard-native-messenger x86_64-unknown-linux-gnu
+    deps:
+      - ~:compile.linux
+    options:
+      cache: false
+      runFromWorkspaceRoot: true
+  build.windows:
+    extends: build.linux
+    command: node node_modules/tsx/dist/cli.mjs scripts/rename-binary.ts dist/target/subs2clipboard-native-messenger x86_64-pc-windows-msvc
+    deps:
+      - ~:compile.windows
+    options:
+      mergeDeps: replace
+      mergeArgs: replace
+  build.macos:
+    extends: build.linux
+    command: node node_modules/tsx/dist/cli.mjs scripts/rename-binary.ts dist/target/subs2clipboard-native-messenger aarch64-apple-darwin
+    deps:
+      - ~:compile.macos
+    options:
+      mergeDeps: replace
+      mergeArgs: replace
+  build.macos-intel:
+    extends: build.linux
+    command: node node_modules/tsx/dist/cli.mjs scripts/rename-binary.ts dist/target/subs2clipboard-native-messenger x86_64-apple-darwin
+    deps:
+      - ~:compile.macos-intel
+    options:
+      mergeDeps: replace
+      mergeArgs: replace
+  compile.linux:
+    command: cargo build --release --target x86_64-unknown-linux-gnu --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      cache: false
+  compile.windows:
+    extends: compile.linux
+    command: cargo build --release --target x86_64-pc-windows-msvc --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      mergeArgs: replace
+  compile.macos:
+    extends: compile.linux
+    command: cargo build --release --target aarch64-apple-darwin --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      mergeArgs: replace
+  compile.macos-intel:
+    extends: compile.linux
+    command: cargo build --release --target x86_64-apple-darwin --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      mergeArgs: replace
+  lint:
+    command: cargo clippy --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      cache: false
+  run:
+    command: cargo run --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      cache: false
+  run.production:
+    extends: run
+    args:
+      - --release
+  test:
+    command: cargo test --target-dir ../../dist/target/subs2clipboard-native-messenger
+    options:
+      cache: false
+  test.production:
+    extends: test
+    args:
+      - --release
+toolchains:
+  default: system

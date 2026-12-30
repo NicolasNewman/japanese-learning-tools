@@ -10,21 +10,35 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Set up proto and Moon
+      uses: moonrepo/setup-toolchain@v0
+      with:
+        proto-version: "0.65.3"
+    - name: Install Node
+      shell: bash
+      working-directory: apps/subs2clipboard
+      run: proto install node
+    - name: Install pnpm
+      shell: bash
+      working-directory: apps/subs2clipboard
+      run: proto install pnpm
     - name: Install dependencies
       shell: bash
-      run: |
-        pnpm add -g nx web-ext
-        pnpm install --frozen-lockfile
+      working-directory: apps/subs2clipboard
+      run: proto exec node pnpm -- pnpm install --frozen-lockfile
     - name: Build Extention
       shell: bash
       run: |
-        nx run subs2clipboard:build
+        moon run subs2clipboard:build
     - name: Sign Extention
       shell: bash
       run: |
         mkdir -p dist/subs2clipboard
         zip -r dist/subs2clipboard/source.zip apps/subs2clipboard/
-        web-ext sign --channel unlisted --api-key ${{ inputs.web-ext-api-key }} --api-secret ${{ inputs.web-ext-api-secret }} --source-dir dist/subs2clipboard --artifacts-dir dist/subs2clipboard --upload-source-code dist/subs2clipboard/source.zip
+        (
+          cd apps/subs2clipboard
+          proto exec node pnpm -- pnpm exec web-ext sign --channel unlisted --api-key "${{ inputs.web-ext-api-key }}" --api-secret "${{ inputs.web-ext-api-secret }}" --source-dir ../../dist/subs2clipboard --artifacts-dir ../../dist/subs2clipboard --upload-source-code ../../dist/subs2clipboard/source.zip
+        )
 
         VERSION=$(jq -r '.version' apps/subs2clipboard/manifest.json)
         find dist/subs2clipboard -name "*.xpi" -exec mv {} dist/subs2clipboard/Subs2Clipboard-${VERSION}.xpi \;

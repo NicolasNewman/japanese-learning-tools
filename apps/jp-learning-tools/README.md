@@ -7,9 +7,29 @@ This template should help get you started developing with Vue 3 and TypeScript i
 - [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
 
 ## Dev ENV Setup
+
+Install the project's toolchains from this directory:
+
+```sh
+proto install node
+proto install pnpm
+proto install rust
+proto exec node pnpm -- pnpm install --frozen-lockfile
 ```
-npx tauri-plugin-libmpv-api setup-lib
-```
+
+Install Node and pnpm from `packages/kanji-bank-types` as well. From the
+workspace root, run `moon run jp-learning-tools:setup-deps` to download the
+libmpv wrapper, then `moon run jp-learning-tools:dev` for development. The
+setup command can overwrite an existing wrapper in `src-tauri/lib`.
+
+Use `moon run jp-learning-tools:frontend` for the frontend, or
+`moon run jp-learning-tools:build.linux`,
+`moon run jp-learning-tools:build.windows`, or
+`moon run jp-learning-tools:build.macos` for DEB/RPM, MSI, or DMG bundles
+respectively. Tauri requires the relevant
+platform SDKs, the dictionary and sidecar binaries referenced by
+`src-tauri/tauri.conf.json`, and initialized git submodules. Bundles are
+written under `dist/target/release/bundle`.
 
 The MPV tab also needs:
 - libmpv on macOS/Linux (e.g. `brew install mpv`)

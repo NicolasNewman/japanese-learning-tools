@@ -1,0 +1,46 @@
+id: jp-learning-tools
+language: typescript
+layer: application
+tasks:
+  setup-deps:
+    command: proto exec node pnpm -- pnpm exec tauri-plugin-libmpv-api setup-lib
+    options:
+      cache: false
+  frontend:
+    command: proto exec node pnpm -- pnpm run build
+    deps:
+      - kanji-bank-types:build
+    type: build
+    options:
+      cache: false
+  build:
+    command: proto exec node pnpm rust -- pnpm exec tauri build
+    deps:
+      - kanji-bank-types:build
+    type: build
+    options:
+      cache: false
+  build.linux:
+    extends: build
+    args:
+      - --bundles
+      - deb,rpm
+  build.windows:
+    extends: build
+    args:
+      - --bundles
+      - msi
+  build.macos:
+    extends: build
+    args:
+      - --bundles
+      - dmg
+  dev:
+    command: proto exec node pnpm rust -- pnpm exec tauri dev
+    deps:
+      - kanji-bank-types:build
+    options:
+      cache: false
+      persistent: true
+toolchains:
+  default: system

@@ -1,0 +1,14 @@
+id: mecab-ipadic-neologd
+layer: application
+tasks:
+  build:
+    command: bash build.sh
+    type: build
+    options:
+      cache: false
+  test:
+    command: bash tests/test_build.sh
+    options:
+      cache: false
+toolchains:
+  default: system

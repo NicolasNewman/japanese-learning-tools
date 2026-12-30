@@ -1,0 +1,36 @@
+id: subs2clipboard
+language: typescript
+layer: application
+tasks:
+  build:
+    command: proto exec node pnpm -- pnpm exec web-ext build --overwrite-dest -s ../../dist/subs2clipboard -a ../../dist/
+    deps:
+      - ~:build.vite
+    options:
+      cache: false
+  build.vite:
+    command: proto exec node pnpm -- pnpm exec vite build
+    options:
+      cache: false
+  dev:
+    command: proto exec node pnpm -- pnpm exec vite dev
+    options:
+      cache: false
+      persistent: true
+  lint:
+    command: proto
+    args:
+      - exec
+      - node
+      - pnpm
+      - --
+      - pnpm
+      - exec
+      - eslint
+      - src
+      - --ext
+      - .ts,.tsx,.js,.jsx
+    options:
+      cache: false
+toolchains:
+  default: system

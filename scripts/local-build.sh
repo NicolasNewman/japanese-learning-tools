@@ -4,10 +4,9 @@ if [ -z "$1" ]; then
   exit 1
 fi
 TARGET_OS=$1
-nx run gd-tools:build:$TARGET_OS --skip-nx-cache
-nx run gd-sudachi:build:$TARGET_OS --skip-nx-cache
-nx run opus-mt-ja-en:build --skip-nx-cache
-nx run mecab-ipadic-neologd:build --skip-nx-cache
-nx run subs2clipboard-native-messenger:build:$TARGET_OS --skip-nx-cache
-nx build kanji-bank-types
-nx run jp-learning-tools:build:$TARGET_OS --skip-nx-cache
+moon run opus-mt-ja-en:build --force
+moon run "gd-tools:build.$TARGET_OS" --force
+moon run "gd-sudachi:build.$TARGET_OS" --force
+moon run mecab-ipadic-neologd:build
+moon run "subs2clipboard-native-messenger:build.$TARGET_OS" --force
+moon run "jp-learning-tools:build.$TARGET_OS" --force

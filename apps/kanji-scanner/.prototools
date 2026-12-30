@@ -1,0 +1,5 @@
+flutter = "3.38.2"
+jdk = "temurin-21"
+
+[plugins.tools]
+flutter = "github://KonstantinKai/proto-flutter-plugin@v0.4.1"

@@ -19,6 +19,15 @@ class _Toolchain {
 }
 
 class Rustup {
+  static String activeToolchain(String manifestDir) {
+    final result = runCommand(
+      'rustup',
+      ['show', 'active-toolchain'],
+      workingDirectory: manifestDir,
+    );
+    return result.stdout.toString().trim().split(RegExp(r'\s+')).first;
+  }
+
   List<String>? installedTargets(String toolchain) {
     final targets = _installedTargets(toolchain);
     return targets != null ? List.unmodifiable(targets) : null;
@@ -65,8 +74,8 @@ class Rustup {
     final res = runCommand("rustup", ['toolchain', 'list']);
 
     // To list all non-custom toolchains, we need to filter out lines that
-    // don't start with "stable", "beta", or "nightly".
-    Pattern nonCustom = RegExp(r"^(stable|beta|nightly)");
+    // don't start with "stable", "beta", "nightly", or a version number.
+    Pattern nonCustom = RegExp(r"^(stable|beta|nightly|\d)");
     final lines = res.stdout
         .toString()
         .split('\n')

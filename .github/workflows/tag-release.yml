@@ -28,16 +28,21 @@ jobs:
         run: |
           git submodule init
           git submodule update
-      - uses: pnpm/action-setup@v4
-      - name: Setup node & dependencies
-        uses: actions/setup-node@v4
+      - name: Set up proto and Moon
+        uses: moonrepo/setup-toolchain@v0
         with:
-          node-version: 22
-          cache: 'pnpm'
+          proto-version: "0.65.3"
+      - name: Install Node
+        run: proto install node
+      - name: Install pnpm
+        run: proto install pnpm
       - name: Install NodeJS dependencies
+        run: proto exec node pnpm -- pnpm install --frozen-lockfile
+      - name: Install gd-sudachi toolchain
+        working-directory: apps/gd-sudachi
         run: |
-          pnpm add -g nx
-          pnpm install --frozen-lockfile
+          proto install python
+          proto install uv
       - name: Configure Git
         run: |
           git config --local user.email "action@github.com"
@@ -46,7 +51,7 @@ jobs:
         id: create-changelog
         run: |
           mkdir -p .changelog
-          pnpm tsx scripts/release.ts > .changelog/tmp
+          proto exec node pnpm -- pnpm tsx scripts/release.ts > .changelog/tmp
           cat .changelog/tmp
           
           VERSION=$(tail -n 1 .changelog/tmp)

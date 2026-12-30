@@ -1,4 +1,4 @@
-import { KanjiBankData } from "src/index.js";
+import type { KanjiBankData } from "../index.js";
 
 export type AnkiMetadata = {
   cardId: number;

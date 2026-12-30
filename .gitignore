@@ -17,5 +17,9 @@ target/*
 .env
 .act-artifacts
 __pycache__/
+.mecab-build.*/
 
 apps/jp-learning-tools-legacy/*
+# moon
+.moon/cache
+.moon/docker

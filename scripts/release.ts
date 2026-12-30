@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execFileSync, execSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { exit } from 'process';
 
@@ -121,7 +121,14 @@ const projectTypeToVersionResolver: Record<ProjectType, typeof resolveTomlVersio
     },
     'subs2clipboard-native-messenger': resolveTomlVersion,
     'subs2clipboard': resolveJavaScriptVersion,
-    'gd-sudachi': resolveTomlVersion,
+    'gd-sudachi': (projectType: ProjectType, bumpType: VersionType) => {
+        const change = resolveTomlVersion(projectType, bumpType);
+        execFileSync('proto', ['exec', 'python', '--', 'proto', 'run', 'uv', '--', 'lock', '--python', 'python'], {
+            cwd: 'apps/gd-sudachi',
+            stdio: ['ignore', 'ignore', 'inherit']
+        });
+        return change;
+    },
     'gd-tools': resolveTomlVersion,
     'kanji-bank-types': resolveJavaScriptVersion,
     'kanji-scanner': resolveFlutterVersion
@@ -168,26 +175,25 @@ try {
     const allVersions: Partial<Record<VersionType, VersionType>> = {};
     Object.entries(commits).forEach(([scope, commitList]) => {
         const patchNote = [`## ${scope}\n`];
-        const versions: Partial<Record<VersionType, VersionType>> = {}
+        const versions: Partial<Record<VersionType, VersionType>> = {};
+        const resolver = Object.hasOwn(projectTypeToVersionResolver, scope)
+            ? projectTypeToVersionResolver[scope as ProjectType]
+            : undefined;
         commitList.forEach(commit => {
             const type = commit.type as CommitType;
             versions[commitTypeToVersion[type]] = commitTypeToVersion[type];
-            if (scope !== 'repo') {
+            if (resolver) {
                 allVersions[commitTypeToVersion[type]] = commitTypeToVersion[type];
             }
             patchNote.push(`- ${commit.type}: ${commit.subject}`);
         });
         patchNotes.push(patchNote.join('\n'));
-        const resolver = projectTypeToVersionResolver[scope as ProjectType];
-        if (scope !== 'repo' && !resolver) {
-            console.error(`No version resolver found for project type: ${scope}`);
-            exit(1);
-        }
 
-        // Update application manifest version
-        if (scope !== 'repo') {
+        if (resolver) {
             const change = resolver(scope as ProjectType, versions['major'] || versions['minor'] || 'patch' as VersionType);
             console.log(`${scope}: ${change[0]} -> ${change[1]}`);
+        } else if (scope !== 'repo') {
+            console.log(`${scope}: no project version to update`);
         }
     });
     console.log('\n\nPatch Notes:\n')
@@ -210,5 +216,6 @@ try {
 
     console.log(newVersion);
 } catch (error: any) {
-    console.error('Error executing git command:', error.message);
+    console.error('Error generating release:', error.message);
+    process.exitCode = 1;
 }

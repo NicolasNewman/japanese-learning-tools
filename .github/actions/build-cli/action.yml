@@ -18,36 +18,44 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
-      with:
-        python-version: "3.12.7"
-    - name: Install Poetry
+    - name: Install gd-sudachi Python
       shell: ${{ inputs.shell }}
-      run: |
-        python -m pip install --upgrade pip
-        python -m pip install poetry==1.8.5
-    - name: Add poetry to PATH
+      working-directory: apps/gd-sudachi
+      run: proto install python
+    - name: Install gd-sudachi uv
       shell: ${{ inputs.shell }}
-      run: |
-        echo "$HOME/.local/bin" >> $GITHUB_PATH
+      working-directory: apps/gd-sudachi
+      run: proto install uv
     - name: Install gd-sudachi dependencies
       shell: ${{ inputs.shell }}
-      run: nx run gd-sudachi:install
+      run: moon run gd-sudachi:install
+    - name: Install opus-mt-ja-en Python
+      shell: ${{ inputs.shell }}
+      working-directory: packages/opus-mt-ja-en
+      run: proto install python
+    - name: Install opus-mt-ja-en Poetry
+      shell: ${{ inputs.shell }}
+      working-directory: packages/opus-mt-ja-en
+      run: proto install poetry
     - name: Install opus-mt-ja-en dependencies
       shell: ${{ inputs.shell }}
-      run: nx run opus-mt-ja-en:install    
+      run: moon run opus-mt-ja-en:install
     - name: Build opus-mt-ja-en
       shell: ${{ inputs.shell }}
-      run: nx run opus-mt-ja-en:build
+      run: moon run opus-mt-ja-en:build
     - name: Build sudachi
       shell: ${{ inputs.shell }}
       run: |
-        nx run gd-sudachi:build:${{ inputs.os }} --version=${{ inputs.version }}
+        moon run gd-sudachi:build.${{ inputs.os }} -- --version "${{ inputs.version }}"
+    - name: Install gd-tools Rust toolchain
+      shell: ${{ inputs.shell }}
+      working-directory: apps/gd-tools
+      run: proto install rust
     - name: Build gd-tools
       shell: ${{ inputs.shell }}
       run: |
-        nx run gd-tools:build:${{ inputs.os }}
+        moon run gd-tools:build.${{ inputs.os }}
     - name: Build subs2clipboard-native-messenger
       shell: ${{ inputs.shell }}
       run: |
-        nx run subs2clipboard-native-messenger:build:${{ inputs.os }}
+        moon run subs2clipboard-native-messenger:build.${{ inputs.os }}

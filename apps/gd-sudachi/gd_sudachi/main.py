@@ -3,7 +3,6 @@ import locale
 import re
 import sys
 
-from kanji_bank import KanjiBankData
 from typing_extensions import Literal
 
 if sys.platform == "win32":
@@ -26,11 +25,11 @@ import os
 
 try:
     # When running as a package (normal usage and tests)
-    from .kanji_bank import is_kanji, load_kanji_bank
+    from .kanji_bank import KanjiBankData, is_kanji, load_kanji_bank
     from .sudachi_helper import encode_to_b64, get_english_pos, get_english_pos_string
 except ImportError:
     # When bundled with Nuitka or run as script
-    from kanji_bank import is_kanji, load_kanji_bank
+    from kanji_bank import KanjiBankData, is_kanji, load_kanji_bank
     from sudachi_helper import encode_to_b64, get_english_pos, get_english_pos_string
 
 from selectolax.parser import HTMLParser, Node

@@ -15,9 +15,29 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Install kanji-bank-types Node
+      shell: ${{ inputs.shell }}
+      working-directory: packages/kanji-bank-types
+      run: proto install node
+    - name: Install kanji-bank-types pnpm
+      shell: ${{ inputs.shell }}
+      working-directory: packages/kanji-bank-types
+      run: proto install pnpm
+    - name: Install desktop Node
+      shell: ${{ inputs.shell }}
+      working-directory: apps/jp-learning-tools
+      run: proto install node
+    - name: Install desktop pnpm
+      shell: ${{ inputs.shell }}
+      working-directory: apps/jp-learning-tools
+      run: proto install pnpm
+    - name: Install desktop Rust
+      shell: ${{ inputs.shell }}
+      working-directory: apps/jp-learning-tools
+      run: proto install rust
+    - name: Set up desktop dependencies
+      shell: ${{ inputs.shell }}
+      run: moon run jp-learning-tools:setup-deps
     - name: Build jp-learning-tools
       shell: ${{ inputs.shell }}
-      run: |
-        nx build kanji-bank-types
-        nx run jp-learning-tools:setup-deps
-        nx run jp-learning-tools:build:${{ inputs.os }}
+      run: moon run jp-learning-tools:build.${{ inputs.os }}

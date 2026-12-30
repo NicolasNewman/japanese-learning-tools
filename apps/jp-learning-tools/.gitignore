@@ -25,3 +25,6 @@ dist-ssr
 
 auto-imports.d.ts
 components.d.ts
+# moon
+.moon/cache
+.moon/docker
