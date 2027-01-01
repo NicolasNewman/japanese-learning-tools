@@ -6,6 +6,10 @@ tasks:
     command: proto exec node pnpm -- pnpm exec tauri-plugin-libmpv-api setup-lib
     options:
       cache: false
+  gen-icon:
+    command: proto exec node pnpm -- pnpm exec tauri icon ./src-tauri/icons/jp-learning-tools.png
+    options:
+      cache: false
   frontend:
     command: proto exec node pnpm -- pnpm run build
     deps:
